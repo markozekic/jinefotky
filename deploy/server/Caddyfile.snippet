@@ -1,7 +1,7 @@
 # Přidat do /etc/caddy/Caddyfile na nodio (před tím záloha, pak `caddy validate` a `systemctl reload caddy`).
 jinefotky.cz, www.jinefotky.cz {
 	encode zstd gzip
-	reverse_proxy 127.0.0.1:{$JINEFOTKY_PORT:8010}
+	reverse_proxy 127.0.0.1:8010
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
