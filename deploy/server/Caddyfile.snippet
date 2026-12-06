@@ -1,0 +1,13 @@
+# Přidat do /etc/caddy/Caddyfile na nodio (před tím záloha, pak `caddy validate` a `systemctl reload caddy`).
+jinefotky.cz, www.jinefotky.cz {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8010
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	@static path /images/* /_next/static/*
+	header @static Cache-Control "public, max-age=31536000, immutable"
+}
