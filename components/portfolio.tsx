@@ -4,236 +4,12 @@ import { useState, useRef, useEffect, useCallback } from "react"
 import { cn } from "@/lib/utils"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
 
-const categories = [
-  { id: "all", label: "Vše" },
-  { id: "architecture", label: "Architektura" },
-  { id: "family", label: "Rodina" },
-  { id: "pets", label: "Mazlíčci" },
-  { id: "motorsport", label: "Motorsport" },
-]
+import type { Category, PublicPhoto } from "@/lib/photo-types"
 
-const portfolioItems = [
-  {
-    id: 1,
-    category: "architecture",
-    image: "/images/dsc06682.jpg",
-    title: "Moderní architektura v mlze",
-    aspect: "portrait" as const,
-  },
-  {
-    id: 2,
-    category: "family",
-    image: "/images/dsc06995-2.jpg",
-    title: "Dětský portrét",
-    aspect: "portrait" as const,
-    objectPosition: "top",
-  },
-  {
-    id: 3,
-    category: "motorsport",
-    image: "/images/dscf0122.jpg",
-    title: "Motorkáři na trati",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 4,
-    category: "pets",
-    image: "/images/dsc07347-2.jpg",
-    title: "Sheltie v městském prostředí",
-    aspect: "portrait" as const,
-    objectPosition: "top",
-  },
-  {
-    id: 5,
-    category: "motorsport",
-    image: "/images/dscf3843.jpg",
-    title: "Motorkářka s úsměvem",
-    aspect: "portrait" as const,
-    objectPosition: "top",
-  },
-  {
-    id: 6,
-    category: "family",
-    image: "/images/dsc07217.jpg",
-    title: "Dítě v růžovém světle",
-    aspect: "portrait" as const,
-    objectPosition: "top",
-  },
-  {
-    id: 7,
-    category: "motorsport",
-    image: "/images/dscf4341.jpg",
-    title: "Závodní motorka v akci",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 8,
-    category: "pets",
-    image: "/images/dscf9578.jpg",
-    title: "Sheltie v podzimním lese",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 9,
-    category: "pets",
-    image: "/images/dsc06798.jpg",
-    title: "Běžící sheltie na louce",
-    aspect: "portrait" as const,
-    objectPosition: "top",
-  },
-  {
-    id: 10,
-    category: "family",
-    image: "/images/dsc07087.jpg",
-    title: "Maminka s dítětem",
-    aspect: "portrait" as const,
-    objectPosition: "top",
-  },
-  {
-    id: 11,
-    category: "family",
-    image: "/images/dsc06926.jpg",
-    title: "Dětský pohled",
-    aspect: "portrait" as const,
-    objectPosition: "top",
-  },
-  {
-    id: 12,
-    category: "architecture",
-    image: "/images/dsc06648.jpg",
-    title: "Budova se schodištěm",
-    aspect: "portrait" as const,
-  },
-  {
-    id: 13,
-    category: "pets",
-    image: "/images/dsc06867.jpg",
-    title: "Sheltie skáče přes kruh",
-    aspect: "portrait" as const,
-  },
-  {
-    id: 14,
-    category: "architecture",
-    image: "/images/dsc06646.jpg",
-    title: "Schodiště při západu slunce",
-    aspect: "portrait" as const,
-  },
-  {
-    id: 15,
-    category: "family",
-    image: "/images/dscf7836.jpg",
-    title: "Otec a dcera u jezera",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 16,
-    category: "architecture",
-    image: "/images/dscf0830.jpg",
-    title: "Industriální architektura",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 17,
-    category: "pets",
-    image: "/images/dsc07408.jpg",
-    title: "Sheltie běžící v trávě",
-    aspect: "portrait" as const,
-    objectPosition: "top",
-  },
-  {
-    id: 18,
-    category: "architecture",
-    image: "/images/dscf0818.jpg",
-    title: "Cihlové schodiště",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 19,
-    category: "motorsport",
-    image: "/images/dscf2057-2.jpg",
-    title: "Motorkáři před závodem",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 20,
-    category: "motorsport",
-    image: "/images/motorsport-runway.jpg",
-    title: "Motorkáři na dráze",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 21,
-    category: "architecture",
-    image: "/images/zizkov-tunnel.jpg",
-    title: "Žižkovský tunel",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 22,
-    category: "architecture",
-    image: "/images/dscf3108.jpg",
-    title: "Knihkupectví",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 23,
-    category: "motorsport",
-    image: "/images/motorsport-panning.jpg",
-    title: "Závodník v zatáčce",
-    aspect: "landscape" as const,
-  },
-  {
-    id: 24,
-    category: "architecture",
-    image: "/images/dscf0416.jpg",
-    title: "Mont Saint-Michel",
-    aspect: "portrait" as const,
-  },
-  {
-    id: 25,
-    category: "architecture",
-    image: "/images/dscf8380.jpg",
-    title: "Betonový interiér s odrazem",
-    aspect: "portrait" as const,
-  },
-  {
-    id: 26,
-    category: "architecture",
-    image: "/images/img8040.jpg",
-    title: "Skleněný lustr a oblouky",
-    aspect: "portrait" as const,
-  },
-  {
-    id: 27,
-    category: "architecture",
-    image: "/images/img8041.jpg",
-    title: "Spirálové schodiště se zlatou koulí",
-    aspect: "portrait" as const,
-  },
-  {
-    id: 28,
-    category: "architecture",
-    image: "/images/img8336.jpg",
-    title: "Lávka se stíny",
-    aspect: "portrait" as const,
-  },
-  {
-    id: 29,
-    category: "architecture",
-    image: "/images/img8042.jpg",
-    title: "Zlaté skleněné tyče",
-    aspect: "portrait" as const,
-  },
-  {
-    id: 30,
-    category: "architecture",
-    image: "/images/dsc07506.jpg",
-    title: "Noční město v pohybu",
-    aspect: "landscape" as const,
-  },
-]
+export function Portfolio({ categories: cats, photos }: { categories: Category[]; photos: PublicPhoto[] }) {
+  const categories = [{ id: "all", label: "Vše" }, ...cats.filter((c) => photos.some((p) => p.categories.includes(c.id)))]
+  const portfolioItems = photos
 
-export function Portfolio() {
   const [activeCategory, setActiveCategory] = useState("all")
   const [selectedImage, setSelectedImage] = useState<(typeof portfolioItems)[0] | null>(null)
   const [isFilterSticky, setIsFilterSticky] = useState(false)
@@ -242,7 +18,7 @@ export function Portfolio() {
   const scrollRef = useRef<HTMLDivElement>(null)
 
   const filteredItems =
-    activeCategory === "all" ? portfolioItems : portfolioItems.filter((item) => item.category === activeCategory)
+    activeCategory === "all" ? portfolioItems : portfolioItems.filter((item) => item.categories.includes(activeCategory))
 
   const navigateImage = useCallback(
     (direction: "prev" | "next") => {
@@ -318,10 +94,12 @@ export function Portfolio() {
     <div key={item.id} className="group relative overflow-hidden cursor-pointer" onClick={() => setSelectedImage(item)}>
       <div className={cn("relative w-full", item.aspect === "portrait" ? "aspect-[2/3]" : "aspect-[3/2]")}>
         <img
-          src={item.image || "/placeholder.svg"}
+          src={item.thumb}
           alt={item.title}
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          style={{ objectPosition: item.objectPosition || "center" }}
+          style={{ objectPosition: item.focus }}
         />
       </div>
     </div>
@@ -425,7 +203,7 @@ export function Portfolio() {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={selectedImage.image || "/placeholder.svg"}
+              src={selectedImage.full}
               alt={selectedImage.title}
               className="max-w-full max-h-[85vh] object-contain"
             />
