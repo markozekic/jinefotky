@@ -1,0 +1,240 @@
+{
+  "categories": [
+    {
+      "id": "architecture",
+      "label": "Architektura"
+    },
+    {
+      "id": "family",
+      "label": "Rodina"
+    },
+    {
+      "id": "pets",
+      "label": "Mazlíčci"
+    },
+    {
+      "id": "motorsport",
+      "label": "Motorsport"
+    }
+  ],
+  "photos": [
+    {
+      "file": "dsc06682.jpg",
+      "title": "Moderní architektura v mlze",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "dsc06995-2.jpg",
+      "title": "Dětský portrét",
+      "categories": [
+        "family"
+      ],
+      "focus": "top"
+    },
+    {
+      "file": "dscf0122.jpg",
+      "title": "Motorkáři na trati",
+      "categories": [
+        "motorsport"
+      ]
+    },
+    {
+      "file": "dsc07347-2.jpg",
+      "title": "Sheltie v městském prostředí",
+      "categories": [
+        "pets"
+      ],
+      "focus": "top"
+    },
+    {
+      "file": "dscf3843.jpg",
+      "title": "Motorkářka s úsměvem",
+      "categories": [
+        "motorsport"
+      ],
+      "focus": "top"
+    },
+    {
+      "file": "dsc07217.jpg",
+      "title": "Dítě v růžovém světle",
+      "categories": [
+        "family"
+      ],
+      "focus": "top"
+    },
+    {
+      "file": "dscf4341.jpg",
+      "title": "Závodní motorka v akci",
+      "categories": [
+        "motorsport"
+      ]
+    },
+    {
+      "file": "dscf9578.jpg",
+      "title": "Sheltie v podzimním lese",
+      "categories": [
+        "pets"
+      ]
+    },
+    {
+      "file": "dsc06798.jpg",
+      "title": "Běžící sheltie na louce",
+      "categories": [
+        "pets"
+      ],
+      "focus": "top"
+    },
+    {
+      "file": "dsc07087.jpg",
+      "title": "Maminka s dítětem",
+      "categories": [
+        "family"
+      ],
+      "focus": "top"
+    },
+    {
+      "file": "dsc06926.jpg",
+      "title": "Dětský pohled",
+      "categories": [
+        "family"
+      ],
+      "focus": "top"
+    },
+    {
+      "file": "dsc06648.jpg",
+      "title": "Budova se schodištěm",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "dsc06867.jpg",
+      "title": "Sheltie skáče přes kruh",
+      "categories": [
+        "pets"
+      ]
+    },
+    {
+      "file": "dsc06646.jpg",
+      "title": "Schodiště při západu slunce",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "dscf7836.jpg",
+      "title": "Otec a dcera u jezera",
+      "categories": [
+        "family"
+      ]
+    },
+    {
+      "file": "dscf0830.jpg",
+      "title": "Industriální architektura",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "dsc07408.jpg",
+      "title": "Sheltie běžící v trávě",
+      "categories": [
+        "pets"
+      ],
+      "focus": "top"
+    },
+    {
+      "file": "dscf0818.jpg",
+      "title": "Cihlové schodiště",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "dscf2057-2.jpg",
+      "title": "Motorkáři před závodem",
+      "categories": [
+        "motorsport"
+      ]
+    },
+    {
+      "file": "motorsport-runway.jpg",
+      "title": "Motorkáři na dráze",
+      "categories": [
+        "motorsport"
+      ]
+    },
+    {
+      "file": "zizkov-tunnel.jpg",
+      "title": "Žižkovský tunel",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "dscf3108.jpg",
+      "title": "Knihkupectví",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "motorsport-panning.jpg",
+      "title": "Závodník v zatáčce",
+      "categories": [
+        "motorsport"
+      ]
+    },
+    {
+      "file": "dscf0416.jpg",
+      "title": "Mont Saint-Michel",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "dscf8380.jpg",
+      "title": "Betonový interiér s odrazem",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "img8040.jpg",
+      "title": "Skleněný lustr a oblouky",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "img8041.jpg",
+      "title": "Spirálové schodiště se zlatou koulí",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "img8336.jpg",
+      "title": "Lávka se stíny",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "img8042.jpg",
+      "title": "Zlaté skleněné tyče",
+      "categories": [
+        "architecture"
+      ]
+    },
+    {
+      "file": "dsc07506.jpg",
+      "title": "Noční město v pohybu",
+      "categories": [
+        "architecture"
+      ]
+    }
+  ]
+}
