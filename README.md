@@ -10,14 +10,10 @@ cp .env.example .env.local   # doplnit RESEND_API_KEY
 npm run dev
 ```
 
-## Produkce (VPS)
+## Produkce (VPS nodio)
 
-Build běží jako `output: "standalone"`, obraz se staví z `Dockerfile`:
+Stejně jako Manes: bare repo na serveru + post-receive hook, Caddy na hostu.
 
-```bash
-docker build -t jinefotky .
-docker run -d --name jinefotky --restart unless-stopped \
-  -e RESEND_API_KEY=... -p 127.0.0.1:3000:3000 jinefotky
-```
-
-Před kontejnerem stojí reverzní proxy na VPS (TLS + doména jinefotky.cz / www).
+- `git push nodio main` → `/home/marko/repos/jinefotky.git` → hook (`deploy/server/post-receive`) → checkout do `/srv/jinefotky` → `docker compose build && up -d`
+- `/srv/jinefotky/.env` (mimo git): `RESEND_API_KEY`, `APP_PORT` (port zapsat do `/srv/PORTS.md`)
+- Caddy vhost: `deploy/server/Caddyfile.snippet`

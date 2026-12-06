@@ -1,0 +1,10 @@
+#!/bin/sh
+# /home/marko/repos/jinefotky.git/hooks/post-receive
+set -e
+WORK_TREE=/srv/jinefotky
+git --work-tree="$WORK_TREE" --git-dir=/home/marko/repos/jinefotky.git checkout -f main
+cd "$WORK_TREE"
+[ -f .env ] || { echo "CHYBI $WORK_TREE/.env (RESEND_API_KEY, APP_PORT)"; exit 1; }
+docker compose build
+docker compose up -d --remove-orphans
+docker image prune -f >/dev/null
