@@ -27,4 +27,5 @@ Portfolio se nečte z kódu, ale z `DATA_DIR` (lokálně `./data`, v kontejneru 
 - Server převede každou fotku přes sharp do WebP: `<id>-thumb.webp` (900 px, mřížka) a `<id>-full.webp` (2200 px, lightbox). Otočí podle EXIF a metadata vč. GPS zahodí. Prohlížeč fotku před odesláním zmenší na max 3000 px.
 - Soubory servíruje `/media/<soubor>` s dlouhou cache.
 - Při prvním startu, když `photos.json` neexistuje, se automaticky převede původních 30 fotek z `public/images` podle `lib/seed/portfolio-seed.json`.
-- Hero, Služby a O mně zatím používají statické JPG z `public/images`.
+- Úvodní (hero) fotky se vybírají v adminu hvězdičkou, pořadí přetažením nebo šipkami (`hero` v `photos.json`). Starší `photos.json` bez `hero` převezme původních 5 fotek.
+- Služby a O mně zatím používají statické JPG z `public/images`.

@@ -46,6 +46,11 @@ export async function readDb(): Promise<Db> {
   const stat = await fs.stat(DB_FILE)
   if (cache && cache.mtimeMs === stat.mtimeMs) return cache.db
   const db = JSON.parse(await fs.readFile(DB_FILE, "utf8")) as Db
+  // starší photos.json ještě hero nemá: převezmeme původních 5 fotek
+  if (!Array.isArray(db.hero)) {
+    const ids = new Set(db.photos.map((p) => p.id))
+    db.hero = seed.hero.filter((id) => ids.has(id))
+  }
   cache = { mtimeMs: stat.mtimeMs, db }
   return db
 }
@@ -69,11 +74,21 @@ export function updateDb<T>(fn: (db: Db) => T | Promise<T>): Promise<T> {
   return run
 }
 
-export async function getPublicPortfolio(): Promise<{ categories: Category[]; photos: PublicPhoto[] }> {
+export async function getPublicPortfolio(): Promise<{
+  categories: Category[]
+  photos: PublicPhoto[]
+  hero: PublicPhoto[]
+}> {
   const db = await readDb()
+  const byId = new Map(db.photos.map((p) => [p.id, p]))
   return {
     categories: db.categories,
     photos: db.photos.filter((p) => !p.hidden).map(toPublic),
+    // do hero může jít i fotka skrytá z portfolia
+    hero: db.hero.flatMap((id) => {
+      const p = byId.get(id)
+      return p ? [toPublic(p)] : []
+    }),
   }
 }
 
@@ -152,7 +167,7 @@ async function seedFromBundledImages() {
       console.error(`[photos] seed: ${item.file} se nepodařilo převést`, err)
     }
   }
-  await writeDb({ categories: seed.categories, photos })
+  await writeDb({ categories: seed.categories, photos, hero: seed.hero.filter((id) => photos.some((p) => p.id === id)) })
   console.log(`[photos] seed hotový: ${photos.length} fotek v ${DATA_DIR}`)
 }
 

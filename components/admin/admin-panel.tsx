@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ArrowDown, ArrowUp, Eye, EyeOff, Trash2, Upload, X } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Eye, EyeOff, GripVertical, Star, Trash2, Upload, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
@@ -98,6 +98,8 @@ export function AdminPanel({ initial }: { initial: Db }) {
   const [message, setMessage] = useState("")
   const [newCat, setNewCat] = useState("")
   const [filter, setFilter] = useState("all")
+  const [hero, setHero] = useState<string[]>(initial.hero ?? [])
+  const [dragging, setDragging] = useState<string | null>(null)
 
   useEffect(() => () => pending.forEach((p) => URL.revokeObjectURL(p.preview)), []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -164,6 +166,7 @@ export function AdminPanel({ initial }: { initial: Db }) {
     try {
       await api(`/api/admin/photos/${photo.id}`, "DELETE")
       setPhotos((list) => list.filter((p) => p.id !== photo.id))
+      setHero((list) => list.filter((h) => h !== photo.id))
     } catch (err) {
       flash((err as Error).message)
     }
@@ -185,6 +188,30 @@ export function AdminPanel({ initial }: { initial: Db }) {
     } catch (err) {
       flash((err as Error).message)
     }
+  }
+
+  async function saveHero(next: string[]) {
+    const prev = hero
+    setHero(next)
+    try {
+      await api("/api/admin/hero", "PUT", { ids: next })
+    } catch (err) {
+      setHero(prev)
+      flash((err as Error).message)
+    }
+  }
+
+  function toggleHero(id: string) {
+    saveHero(hero.includes(id) ? hero.filter((h) => h !== id) : [...hero, id])
+  }
+
+  function moveHero(id: string, to: number) {
+    const from = hero.indexOf(id)
+    if (from === -1 || to < 0 || to >= hero.length || from === to) return
+    const next = [...hero]
+    next.splice(from, 1)
+    next.splice(to, 0, id)
+    saveHero(next)
   }
 
   async function addCategory(e: React.FormEvent) {
@@ -332,6 +359,80 @@ export function AdminPanel({ initial }: { initial: Db }) {
         )}
       </section>
 
+      {/* Úvodní fotky */}
+      <section className="space-y-4">
+        <h2 className="text-lg font-medium">Úvodní fotky (hero)</h2>
+        <p className="text-sm text-muted-foreground">
+          Střídají se v tomto pořadí na začátku webu. Pořadí změníš přetažením nebo šipkami, fotku přidáš hvězdičkou u
+          fotky níže. Fotka v hero může být skrytá z portfolia.
+        </p>
+        {hero.length === 0 ? (
+          <p className="text-sm text-muted-foreground">Zatím žádná fotka, web ukáže výchozí.</p>
+        ) : (
+          <ol className="flex gap-3 overflow-x-auto pb-2">
+            {hero.map((id, i) => {
+              const p = photos.find((x) => x.id === id)
+              if (!p) return null
+              return (
+                <li
+                  key={id}
+                  draggable
+                  onDragStart={() => setDragging(id)}
+                  onDragEnd={() => setDragging(null)}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault()
+                    if (dragging) moveHero(dragging, i)
+                    setDragging(null)
+                  }}
+                  className={cn(
+                    "w-40 shrink-0 rounded-lg border border-border overflow-hidden bg-background",
+                    dragging === id && "opacity-40",
+                  )}
+                >
+                  <div className="relative aspect-[3/2] bg-muted cursor-grab active:cursor-grabbing">
+                    <img
+                      src={`/media/${p.id}-thumb.webp`}
+                      alt={p.title}
+                      draggable={false}
+                      className="absolute inset-0 h-full w-full object-cover"
+                      style={{ objectPosition: p.focus }}
+                    />
+                    <span className="absolute left-1 top-1 rounded bg-black/60 px-1.5 text-xs text-white">{i + 1}</span>
+                    <GripVertical className="absolute right-1 top-1 h-4 w-4 text-white drop-shadow" />
+                  </div>
+                  <div className="flex items-center justify-between px-1 py-1 text-muted-foreground">
+                    <button
+                      onClick={() => moveHero(id, i - 1)}
+                      disabled={i === 0}
+                      className="p-1.5 hover:text-foreground disabled:opacity-30"
+                      aria-label="Dřív"
+                    >
+                      <ArrowLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => toggleHero(id)}
+                      className="p-1.5 hover:text-foreground"
+                      aria-label="Odebrat z hero"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => moveHero(id, i + 1)}
+                      disabled={i === hero.length - 1}
+                      className="p-1.5 hover:text-foreground disabled:opacity-30"
+                      aria-label="Později"
+                    >
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+        )}
+      </section>
+
       {/* Kategorie */}
       <section className="space-y-4">
         <h2 className="text-lg font-medium">Kategorie</h2>
@@ -439,6 +540,14 @@ export function AdminPanel({ initial }: { initial: Db }) {
                       aria-label="Posunout dozadu"
                     >
                       <ArrowDown className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => toggleHero(p.id)}
+                      className={cn("p-1.5 hover:text-foreground", hero.includes(p.id) && "text-amber-500")}
+                      aria-label={hero.includes(p.id) ? "Odebrat z úvodních fotek" : "Přidat do úvodních fotek"}
+                      title={hero.includes(p.id) ? "V úvodních fotkách" : "Přidat do úvodních fotek"}
+                    >
+                      <Star className="h-4 w-4" fill={hero.includes(p.id) ? "currentColor" : "none"} />
                     </button>
                     <button
                       onClick={() => patchPhoto(p.id, { hidden: !p.hidden })}

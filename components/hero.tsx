@@ -3,15 +3,18 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 
-const heroImages = [
-  { src: "/images/dsc06682.jpg", alt: "Architektura" },
-  { src: "/images/dsc06995-2.jpg", alt: "Rodina", objectPosition: "top" },
-  { src: "/images/dscf0122.jpg", alt: "Motorsport" },
-  { src: "/images/dsc07347-2.jpg", alt: "Mazlíčci", objectPosition: "top" },
-  { src: "/images/dsc07506.jpg", alt: "Noční město" },
+import type { PublicPhoto } from "@/lib/photo-types"
+
+// záloha, kdyby v adminu nebyla v hero vybraná žádná fotka
+const fallbackImages = [
+  { src: "/images/dsc06682.jpg", alt: "Architektura", objectPosition: "center" },
+  { src: "/images/dsc07506.jpg", alt: "Noční město", objectPosition: "center" },
 ]
 
-export function Hero() {
+export function Hero({ photos }: { photos: PublicPhoto[] }) {
+  const heroImages = photos.length
+    ? photos.map((p) => ({ src: p.full, alt: p.title, objectPosition: p.focus }))
+    : fallbackImages
   const [currentImage, setCurrentImage] = useState(0)
 
   useEffect(() => {
@@ -19,21 +22,23 @@ export function Hero() {
       setCurrentImage((prev) => (prev + 1) % heroImages.length)
     }, 5000)
     return () => clearInterval(interval)
-  }, [])
+  }, [heroImages.length])
 
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
       {/* Full-screen rotating background images */}
       {heroImages.map((image, index) => (
         <div
-          key={image.src}
+          key={`${image.src}-${index}`}
           className={`absolute inset-0 transition-opacity duration-1000 ${
             index === currentImage ? "opacity-100" : "opacity-0"
           }`}
         >
           <img
-            src={image.src || "/placeholder.svg"}
+            src={image.src}
             alt={image.alt}
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchPriority={index === 0 ? "high" : "auto"}
             className="w-full h-full object-cover"
             style={{ objectPosition: image.objectPosition || "center" }}
           />
