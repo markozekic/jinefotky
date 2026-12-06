@@ -16,7 +16,7 @@ Stejně jako Manes: bare repo na serveru + post-receive hook, Caddy na hostu.
 
 - `git push nodio main` → `/home/marko/repos/jinefotky.git` → hook (`deploy/server/post-receive`) → checkout do `/srv/jinefotky` → `docker compose build && up -d`
 - `/srv/jinefotky/.env` (mimo git): `RESEND_API_KEY`, `APP_PORT` (port zapsat do `/srv/PORTS.md`), `ADMIN_PASSWORD`, `SESSION_SECRET`
-- `/srv/jinefotky/data` (mimo git i image, vlastník `1001:1001`): nahrané fotky a `photos.json`. Patří do záloh.
+- `/srv/jinefotky/data` (mimo git i image, vlastník `10010:10010`): nahrané fotky a `photos.json`. Patří do záloh.
 - Caddy vhost: `deploy/server/Caddyfile.snippet`
 
 ## Fotky v portfoliu
