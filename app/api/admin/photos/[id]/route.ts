@@ -36,6 +36,7 @@ export async function DELETE(_req: Request, ctx: RouteContext<"/api/admin/photos
   const found = await updateDb((db) => {
     const before = db.photos.length
     db.photos = db.photos.filter((p) => p.id !== id)
+    db.hero = db.hero.filter((h) => h !== id)
     return db.photos.length !== before
   })
   if (!found) return bad("Fotka neexistuje.", 404)

@@ -17,7 +17,7 @@ export default async function Home() {
   return (
     <main className="min-h-screen">
       <Header />
-      <Hero />
+      <Hero photos={portfolio.hero} />
       <Services />
       <Workflow />
       <Portfolio categories={portfolio.categories} photos={portfolio.photos} />

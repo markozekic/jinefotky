@@ -9,5 +9,5 @@ services:
     ports:
       - "127.0.0.1:${APP_PORT:-8010}:3000"
     volumes:
-      # nahrané fotky + photos.json, mimo image (přežijí deploy). Vlastník na hostu: 1001:1001
+      # nahrané fotky + photos.json, mimo image (přežijí deploy). Vlastník na hostu: 10010:10010
       - ./data:/app/data

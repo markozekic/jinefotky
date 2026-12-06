@@ -11,7 +11,8 @@ export type Photo = {
   hidden: boolean
   createdAt: string
 }
-export type Db = { categories: Category[]; photos: Photo[] }
+/** hero = id fotek v úvodní sekci v pořadí, v jakém se střídají */
+export type Db = { categories: Category[]; photos: Photo[]; hero: string[] }
 
 /** Veřejná podoba fotky pro portfolio. */
 export type PublicPhoto = {
